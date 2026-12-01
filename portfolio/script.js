@@ -5,108 +5,168 @@
   "use strict";
 
   /* ---------------- Content ---------------- */
-  const GITHUB = "https://github.com/prasanna-b007";
-
   const PROJECTS = [
     {
       title: "Sonix: Voice Workflow Assistant",
-      meta: "Desktop · AI",
-      desc: "Voice-controlled desktop assistant that understands natural-language commands, runs multi-step workflows and automates OS-level tasks.",
-      tags: ["Tauri", "React", "Rust", "Google Gemini"],
+      kind: "Desktop app",
+      img: "assets/projects/sonix.jpg",
+      alt: "Sonix Voice Assistant landing page",
+      desc: "A Windows voice assistant. Say \"hey Sonix\" and it opens apps, changes settings, types text and reads the screen. It runs on the PC with no account or API key.",
+      stack: "Tauri 2 · React 19 · Rust",
       link: "https://github.com/prasanna-b007/voice-workflow-assistant",
     },
     {
       title: "Placify AI",
-      meta: "Web · AI",
-      badge: "Published · IJSREM 2026",
-      desc: "AI-powered placement preparation platform with sandboxed code execution, retrieval-augmented mentoring and placement-readiness prediction.",
-      tags: ["LLMs", "RAG", "Code Sandbox", "ML"],
-      link: GITHUB,
+      kind: "Team project · IJSREM paper, Oct 2026",
+      img: "assets/projects/placify.jpg",
+      alt: "Placify sign-in page: a steady place to prepare for your first software job",
+      desc: "Placement-prep platform: a coding arena with a real code runner, mock interviews, resume analysis and an ML service that estimates placement readiness.",
+      stack: "React · Express · Prisma · FastAPI · RAG",
+      link: "https://github.com/MONISH581/Placify-AI",
     },
     {
-      title: "AI Sports Talent Assessment",
-      meta: "Mobile · Computer Vision",
-      desc: "Pose-based exercise analysis and athlete evaluation, scoring movements in real time from the phone camera.",
-      tags: ["Kotlin", "Jetpack Compose", "FastAPI", "MediaPipe", "OpenCV", "TF Lite"],
-      link: GITHUB,
+      title: "AREE",
+      kind: "Team project · Smart India Hackathon",
+      img: "assets/projects/aree.jpg",
+      alt: "AREE environmental command centre dashboard",
+      desc: "Autonomous Regulatory Escalation Engine. Couples air-pollution and weather data for Delhi NCR to forecast when pollution will linger, so authorities can act early.",
+      stack: "Python · FastAPI · Next.js · Open-Meteo",
+      link: "https://github.com/jeyamoorthi/AREE",
     },
     {
-      title: "AREE: Autonomous Regulatory Escalation Engine",
-      meta: "Data · Environment",
-      desc: "Environmental intelligence system combining air-pollution and weather data for risk forecasting, regulatory decision support and public alerts.",
-      tags: ["Forecasting", "Air Quality", "Weather Data", "Alerts"],
-      link: GITHUB,
+      title: "SAI Sports Talent Assessment",
+      kind: "Team project · Android",
+      img: "assets/projects/sports.jpg",
+      alt: "Officials' sign-in screen of the SAI talent assessment dashboard",
+      desc: "Athletes record fitness tests on a phone. Pose detection on the device counts reps and measures jumps, then the server re-checks every result.",
+      stack: "Kotlin · Jetpack Compose · MediaPipe · FastAPI",
+      link: "https://github.com/prasanna-b007/Fit4All",
     },
     {
-      title: "Prompt Craft AI: Elite Full Stack Generator",
-      meta: "Web · Generative AI",
-      badge: "Published · IJRPR 2026",
-      desc: "Turns a high-level prompt into a full-stack application architecture, generating UI components, backend logic and deployment-ready scaffolding.",
-      tags: ["React", "Node.js", "Gemini AI", "PostgreSQL"],
-      link: GITHUB,
+      title: "SEO Audit",
+      kind: "Web app",
+      img: "assets/projects/seo.jpg",
+      alt: "SEO Audit home page: see what a search engine sees on your page",
+      desc: "Enter a web address and get a scored breakdown of its on-page SEO, with every issue paired to its fix and ordered by what costs you the most.",
+      stack: "React · Node.js · Express · MongoDB",
+      link: "https://github.com/prasanna-b007/SEO",
+    },
+    {
+      title: "Health-Bot",
+      kind: "Mobile app",
+      steps: ["Describe your symptoms", "Get a risk level", "Find a nearby hospital"],
+      desc: "Healthcare triage app. You describe your symptoms in a chat and it rates the risk as low, moderate or high, flags emergencies and suggests nearby hospitals.",
+      stack: "Flutter · Rasa · Python",
+      link: "https://github.com/prasanna-b007/Health-Bot",
+    },
+    {
+      title: "Lifora",
+      kind: "Mobile app · Wearable",
+      steps: ["Wearable sends an alert", "Contacts are notified", "GPS location is shared"],
+      desc: "Emergency alert app for a smart wearable. It connects over Bluetooth, notifies emergency contacts in escalating layers and shares the GPS location.",
+      stack: "Flutter · Node.js · Express · BLE",
+      link: "https://github.com/prasanna-b007/Lifora",
+    },
+    {
+      title: "Prompt Craft AI",
+      kind: "Web app · IJRPR paper, Apr 2026",
+      steps: ["Describe your app idea", "AI writes the code", "Preview and export"],
+      desc: "Turns a plain-language app idea into React, Express and MongoDB code, with a working preview and a one-click zip export.",
+      stack: "React · TypeScript · Gemini · Puter.js",
+      link: "https://github.com/MONISH581/PromptCraft-Vibe-Coder-",
     },
     {
       title: "Internal Mark Entry System",
-      meta: "Web · Education",
-      badge: "Published · IJRPR 2025",
-      desc: "Centralised academic platform replacing Excel-based internal mark tracking for faculty, HODs, advisors and students, with role-based access and reports.",
-      tags: ["React", "Node.js", "Express", "PostgreSQL"],
-      link: GITHUB,
+      kind: "Web app · IJRPR paper, Nov 2025",
+      steps: ["Faculty enter marks", "Totals are calculated", "Reports are generated"],
+      desc: "Replaces Excel-based internal mark tracking with one platform for faculty, HODs, advisors and students, with role-based access and reports.",
+      stack: "React · Node.js · Express · PostgreSQL",
+    },
+    {
+      title: "Peer Code Review Portal",
+      kind: "Web app",
+      steps: ["Submit your code", "Peers review it", "AI suggests fixes"],
+      desc: "Developers submit code, review each other's work and get AI suggestions. Includes challenges, a reviewer leaderboard and an admin console.",
+      stack: "Node.js · Express · MongoDB · Groq",
     },
   ];
 
-  const SKILLS = [
-    { group: "Languages", items: ["Python", "Java", "C", "JavaScript", "TypeScript", "Kotlin", "Dart", "SQL"] },
-    { group: "Frameworks & Tools", items: ["React.js", "Next.js", "Node.js", "Express.js", "FastAPI", "Flutter", "Tailwind CSS", "REST APIs", "Git", "Docker", "Postman"] },
-    { group: "AI / ML", items: ["Machine Learning", "NLP", "LLMs", "RAG", "AI Agents", "Prompt Engineering", "Gemini API", "OpenAI API", "Rasa", "MediaPipe", "OpenCV"] },
-    { group: "Databases", items: ["PostgreSQL", "MongoDB", "MySQL", "Firebase"] },
+  // Skills, and the projects each one was used in (drives the Skills section)
+  const SKILL_GROUPS = [
+    ["Languages", ["Python", "JavaScript", "TypeScript", "Kotlin", "Dart", "Rust", "SQL"]],
+    ["Web", ["React", "Next.js", "Node.js", "Express", "FastAPI", "Tailwind CSS"]],
+    ["AI", ["LLM apps", "RAG", "Gemini API", "MediaPipe", "Rasa"]],
+    ["Mobile and desktop", ["Flutter", "Jetpack Compose", "Tauri"]],
+    ["Data", ["PostgreSQL", "MongoDB", "Prisma", "Firebase"]],
+  ];
+  const USED_IN = [
+    ["Sonix", ["Rust", "React", "Tauri"]],
+    ["Placify AI", ["Python", "TypeScript", "SQL", "React", "Node.js", "Express", "FastAPI", "LLM apps", "RAG", "Gemini API", "Prisma"]],
+    ["AREE", ["Python", "React", "Next.js", "FastAPI"]],
+    ["SAI Sports Talent Assessment", ["Python", "Kotlin", "SQL", "FastAPI", "MediaPipe", "Jetpack Compose", "PostgreSQL", "Firebase"]],
+    ["SEO Audit", ["JavaScript", "React", "Node.js", "Express", "MongoDB"]],
+    ["Health-Bot", ["Python", "Dart", "Rasa", "Flutter"]],
+    ["Lifora", ["JavaScript", "Dart", "Node.js", "Express", "Flutter"]],
+    ["Prompt Craft AI", ["TypeScript", "React", "LLM apps", "Gemini API"]],
+    ["Internal Mark Entry System", ["JavaScript", "SQL", "React", "Node.js", "Express", "PostgreSQL"]],
+    ["Peer Code Review Portal", ["JavaScript", "Node.js", "Express", "LLM apps", "MongoDB"]],
+    ["AZUO website (freelance)", ["TypeScript", "React", "Next.js", "Tailwind CSS"]],
+    ["Ardotec website (freelance)", ["JavaScript", "React", "Tailwind CSS", "Firebase"]],
   ];
 
-  const MARQUEE = ["Full Stack", "Applied AI", "React", "FastAPI", "LLMs & RAG", "Flutter", "PostgreSQL", "AI Agents", "Rust", "Next.js"];
-
   const TIMELINE = [
-    { date: "Aug 2026 - Now", title: "Software Development Engineer Intern", sub: "Sustain World Pvt. Ltd. · frontend and backend work on a sustainability platform", type: "Work" },
+    { date: "Aug 2026 - now", title: "Software Development Engineer Intern", sub: "Sustain World Pvt. Ltd. · frontend and backend work on a sustainability platform", type: "Work" },
     { date: "Oct 2026", title: "Placify AI published", sub: "IJSREM, Vol. 10, Issue 10 · DOI 10.55041/IJSREM67998", type: "Paper" },
     { date: "Aug 2026", title: "Top Performer, SIH Internal Hackathon", sub: "Sri Shakthi Institute of Engineering and Technology", type: "Award" },
     { date: "Apr 2026", title: "Prompt Craft AI published", sub: "International Journal of Research Publication and Reviews, Vol. 7, Issue 4", type: "Paper" },
-    { date: "2026", title: "Freelance websites for AZUO & Ardotec", sub: "Next.js, React, TypeScript, Tailwind CSS, EmailJS, Firebase", type: "Freelance" },
+    { date: "2026", title: "Freelance websites for AZUO and Ardotec", sub: "Next.js, React, TypeScript, Tailwind CSS, EmailJS, Firebase", type: "Freelance" },
     { date: "Nov 2025", title: "Internal Mark Entry System published", sub: "International Journal of Research Publication and Reviews, Vol. 6, Issue 11", type: "Paper" },
     { date: "2024 - 2028", title: "B.E. Computer Science and Engineering", sub: "Sri Shakthi Institute of Engineering and Technology · CGPA 8.39 / 10", type: "Education" },
   ];
 
-  const DOORS = {
-    who: {
-      num: "01 — Who I Am",
-      title: "Who I Am",
-      body: `<p>I'm <strong>Prasanna</strong>, a B.E. Computer Science and Engineering student (2024 - 2028) at Sri Shakthi Institute of Engineering and Technology, Coimbatore, with a <strong>CGPA of 8.39 / 10</strong>.</p>
-        <ul>
-          <li><strong>3 research papers</strong> published in IJRPR and IJSREM.</li>
-          <li><strong>Top Performer</strong> at the SIH Internal Hackathon, plus 7 national hackathons.</li>
-          <li>Currently a <strong>Software Development Engineer Intern</strong> at Sustain World Pvt. Ltd.</li>
-        </ul>`,
+  // Hackathons, contests, workshops, certifications: [name, where / when]
+  const EXTRAS = [
+    {
+      title: "Hackathons",
+      wide: true,
+      items: [
+        ["Vivekananda Innovation Hackathon 2026", "DTU, New Delhi"],
+        ["Avartan Sustainability Ideathon", "IIT Gandhinagar"],
+        ["Ti-Forge 24-hr Hackathon", "REC, Chennai"],
+        ["TechSprint", "Cummins College, Pune"],
+        ["Hackday 1.0", "Decodep"],
+        ["Compass Crew AI Innovation Challenge", "2026"],
+        ["IdeaForge, Buildathon", "2026"],
+      ],
     },
-    what: {
-      num: "02 — What I Do",
-      title: "What I Do",
-      body: `<ul>
-          <li><strong>Full-stack web:</strong> React, Next.js, Node.js and FastAPI with PostgreSQL or MongoDB.</li>
-          <li><strong>Applied AI:</strong> LLM apps, RAG, AI agents and prompt engineering with Gemini and OpenAI.</li>
-          <li><strong>Mobile &amp; desktop:</strong> Flutter, Kotlin with Jetpack Compose, and Tauri with Rust.</li>
-          <li><strong>Freelance:</strong> responsive company websites for clients like AZUO and Ardotec.</li>
-        </ul>
-        <p><a href="#work" class="card-link" data-close>See my work &rarr;</a></p>`,
+    {
+      title: "Coding contests",
+      items: [
+        ["Py-Quest", "RankUp"],
+        ["Loop Legends", "Rotaract District 3206"],
+        ["Dual Debug", "KALAM 2025"],
+      ],
     },
-    how: {
-      num: "03 — How I Think",
-      title: "How I Think",
-      body: `<ul>
-          <li><strong>Learn by building.</strong> Every new tool I know came from a real project.</li>
-          <li><strong>Ship small, then improve.</strong> Get a working version out, test it, iterate.</li>
-          <li><strong>Review everything.</strong> Tests and code reviews catch what I miss.</li>
-          <li><strong>People first.</strong> Fast, clear and accessible beats clever.</li>
-        </ul>`,
+    {
+      title: "Workshops and events",
+      items: [
+        ["NVIDIA RTX AI PC Day", "Coimbatore, Jan 2026"],
+        ["Tamil Nadu Global Startup Summit", "Oct 2025"],
+        ["Python Programming Workshop", "NIT Trichy, Feb 2025"],
+      ],
     },
-  };
+    {
+      title: "Certifications",
+      items: [
+        ["Prompt Engineering", "IBM, 2026"],
+        ["Python Masterclass", "Udemy, 2025"],
+        ["Python Engineer", "Mimo, 2024"],
+      ],
+    },
+  ];
+
+  // Words in the statement that get the ember colour
+  const HIGHLIGHT = ["voice", "assistant", "ai", "sports", "talent", "assessment", "platform,", "air-pollution", "forecasting", "engine.", "published", "papers."];
 
   /* ---------------- Helpers ---------------- */
   const $ = (s, el = document) => el.querySelector(s);
@@ -117,10 +177,10 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(pointer: fine)").matches;
 
-  /* ---------------- Intro choreography ---------------- */
+  /* ---------------- Intro ---------------- */
   const start = () => {
     document.body.classList.add("is-ready");
-    setTimeout(() => document.body.classList.add("is-settled"), reducedMotion ? 0 : 3200);
+    setTimeout(() => document.body.classList.add("is-settled"), reducedMotion ? 0 : 2800);
   };
   const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
   Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1500))]).then(start);
@@ -132,10 +192,8 @@
   if (pImg.complete && pImg.naturalWidth === 0) noPhoto();
   pImg.addEventListener("error", noPhoto);
 
-  /* Notification */
-  $(".notif-close").addEventListener("click", () => $("#notif").classList.add("is-gone"));
-
   /* ---------------- Nav ---------------- */
+  const nav = $("#nav");
   const burger = $(".nav-burger");
   const menu = $("#mobile-menu");
   const setMenu = (open) => {
@@ -163,27 +221,73 @@
   /* ---------------- Render content ---------------- */
   const stage = $("#stage");
   stage.innerHTML = PROJECTS.map(
-    (p, i) => `
-    <article class="card">
-      <div class="card-top">
-        <span class="card-index">${String(i + 1).padStart(2, "0")}</span>
-        <span class="card-year">${esc(p.meta)}</span>
+    (p) => `
+    <article class="card spot">
+      ${p.img
+        ? `<figure class="card-shot"><img src="${p.img}" alt="${esc(p.alt)}" loading="lazy" /></figure>`
+        : `<ol class="card-shot card-steps">${p.steps.map((st) => `<li>${esc(st)}</li>`).join("")}</ol>`}
+      <div class="card-body">
+        <p class="card-meta">${esc(p.kind)}</p>
+        <h3>${esc(p.title)}</h3>
+        <p class="card-desc">${esc(p.desc)}</p>
+        <p class="card-stack">${esc(p.stack)}</p>
+        ${p.link ? `<a class="card-link" href="${p.link}" target="_blank" rel="noopener">Code on GitHub &nearr;</a>` : ""}
       </div>
-      ${p.badge ? `<span class="card-badge">${esc(p.badge)}</span>` : ""}
-      <h3>${esc(p.title)}</h3>
-      <p>${esc(p.desc)}</p>
-      <div class="card-tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-      <a class="card-link" href="${p.link}" target="_blank" rel="noopener">${p.link === GITHUB ? "View on GitHub" : "View source"} &nearr;</a>
     </article>`
   ).join("");
   const cards = $$(".card", stage);
 
-  $("#skill-groups").innerHTML = SKILLS.map(
-    (g) => `<div class="skill-group"><h3>${esc(g.group)}</h3><div class="chips">${g.items.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div></div>`
+  /* Skills, both ways: pick a skill to see its projects, or a project to see its skills */
+  const countOf = (skill) => USED_IN.filter(([, uses]) => uses.includes(skill)).length;
+  $("#sk-groups").innerHTML = SKILL_GROUPS.map(
+    ([group, items]) => `<div class="sk-group"><h3>${esc(group)}</h3><div class="sk-items">${items
+      .map((it) => `<button type="button" class="sk-btn" data-skill="${esc(it)}" aria-pressed="false">${esc(it)}<sup>${countOf(it)}</sup></button>`)
+      .join("")}</div></div>`
   ).join("");
+  $("#sk-projects").innerHTML = USED_IN.map(
+    ([name], i) => `<li><button type="button" class="sk-proj" data-i="${i}" aria-pressed="false">${esc(name)}</button></li>`
+  ).join("");
+  const skBtns = $$(".sk-btn");
+  const skProjs = $$(".sk-proj");
+  const skTitle = $("#sk-title");
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-  const mq = MARQUEE.map((m) => `<span>${esc(m)}</span>`).join("");
-  $("#marquee-track").innerHTML = mq + mq; // doubled for a seamless loop
+  const selectSkill = (skill) => {
+    skBtns.forEach((b) => {
+      const on = b.dataset.skill === skill;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    skProjs.forEach((b, i) => {
+      b.classList.toggle("on", USED_IN[i][1].includes(skill));
+      b.classList.remove("picked");
+      b.setAttribute("aria-pressed", "false");
+    });
+    skTitle.innerHTML = `${esc(skill)} <span>used in ${plural(countOf(skill), "project")}</span>`;
+  };
+
+  const selectProject = (i) => {
+    const [name, uses] = USED_IN[i];
+    skBtns.forEach((b) => {
+      b.classList.toggle("active", uses.includes(b.dataset.skill));
+      b.setAttribute("aria-pressed", "false");
+    });
+    skProjs.forEach((b, j) => {
+      b.classList.toggle("on", j === i);
+      b.classList.toggle("picked", j === i);
+      b.setAttribute("aria-pressed", String(j === i));
+    });
+    skTitle.innerHTML = `${esc(name)} <span>uses ${plural(uses.length, "skill")}</span>`;
+  };
+
+  const bindPick = (el, fn) => {
+    el.addEventListener("click", fn);
+    el.addEventListener("focus", fn);
+    if (finePointer) el.addEventListener("mouseenter", fn);
+  };
+  skBtns.forEach((b) => bindPick(b, () => selectSkill(b.dataset.skill)));
+  skProjs.forEach((b) => bindPick(b, () => selectProject(Number(b.dataset.i))));
+  selectSkill("React");
 
   $("#timeline").innerHTML = TIMELINE.map(
     (t) => `<li class="tl-item">
@@ -193,60 +297,74 @@
     </li>`
   ).join("");
 
-  /* ---------------- Doors dialog ---------------- */
-  const dlg = $("#door-dialog");
-  $$(".door").forEach((d) =>
-    d.addEventListener("click", () => {
-      const c = DOORS[d.dataset.door];
-      $("#door-dialog-num").textContent = c.num;
-      $("#door-dialog-title").textContent = c.title;
-      $("#door-dialog-body").innerHTML = c.body;
-      dlg.showModal();
-    })
-  );
-  $(".dialog-close", dlg).addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", (e) => {
-    if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
-  });
+  $("#extras").innerHTML = EXTRAS.map(
+    (x, i) => `<article class="xcard spot${x.wide ? " wide" : ""}" style="--i:${i}">
+      <header class="xcard-head"><h3>${esc(x.title)}</h3><span class="xcard-count" aria-label="${x.items.length} in total">${x.items.length}</span></header>
+      <ul class="xlist">${x.items.map(([name, where]) => `<li><span>${esc(name)}</span><span>${esc(where)}</span></li>`).join("")}</ul>
+    </article>`
+  ).join("");
+
+  /* Cards with a soft light that follows the cursor */
+  if (finePointer) {
+    $$(".spot").forEach((el) =>
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(0)}px`);
+        el.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
+      }, { passive: true })
+    );
+  }
 
   /* ---------------- Scroll-in reveals ---------------- */
-  const revealEls = $$(".section-head, .doors, .skill-groups, .exploring, .tl-item, .extra, .contact-title, .contact-mail, .contact-links");
+  const revealEls = $$(".about-photo, .about-copy, .skills .display, .skills .lead, .sk-group, .sk-panel, .journey .display, .tl-item, .xcard, .contact-title, .contact-note, .contact-mail, .contact-links");
   if (!reducedMotion && "IntersectionObserver" in window) {
     revealEls.forEach((el) => el.classList.add("in-view-target"));
     const ro = new IntersectionObserver(
       (entries) => entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add("in-view"); ro.unobserve(en.target); }
       }),
-      { rootMargin: "0px 0px -10% 0px" }
+      { rootMargin: "0px 0px -8% 0px" }
     );
     revealEls.forEach((el) => ro.observe(el));
   }
 
   /* ---------------- Statement: split words ---------------- */
   const stText = $("#statement-text");
-  const HL = new Set(["rough", "ideas", "people", "deploy."]);
   stText.setAttribute("aria-label", stText.textContent);
   stText.innerHTML = stText.textContent
     .split(" ")
-    .map((w) => `<span class="w${HL.has(w.toLowerCase()) ? " hl" : ""}" aria-hidden="true">${esc(w)}</span>`)
+    .map((w) => `<span class="w${HIGHLIGHT.includes(w.toLowerCase()) ? " hl" : ""}" aria-hidden="true">${esc(w)}</span>`)
     .join(" ");
   const words = $$(".w", stText);
-  const tags = $$(".tag");
+  // Each screenshot appears once the last word of its phrase is lit
+  const shots = $$(".st-shot").map((el) => ({
+    el,
+    at: words.findIndex((w) => w.textContent.toLowerCase() === el.dataset.after) + 1,
+  }));
   const wipe = $(".statement-wipe");
   const statement = $("#statement");
-  const nav = $("#nav");
 
-  /* ---------------- Work: flat vs 3D ---------------- */
+  /* ---------------- Projects: 3D stage ---------------- */
+  // Desktop: the section pins; scrolling brings one card to the centre at a time,
+  // with its neighbours smaller at the sides. Phones / reduced motion: a swipeable row.
   const work = $("#work");
   const workBar = $("#work-bar");
   let workDrawn = false;
   const flatMQ = matchMedia("(max-width: 760px), (prefers-reduced-motion: reduce)");
   const applyFlat = () => {
-    work.classList.toggle("is-flat", flatMQ.matches);
+    const flat = flatMQ.matches;
+    work.classList.toggle("is-flat", flat);
+    work.style.height = flat ? "" : `${(cards.length - 1) * 70 + 100}vh`;
+    if (flat) cards.forEach((c) => c.removeAttribute("style"));
     workDrawn = false; // force a redraw when switching back to 3D
   };
   applyFlat();
   flatMQ.addEventListener ? flatMQ.addEventListener("change", applyFlat) : flatMQ.addListener(applyFlat);
+  addEventListener("resize", () => { workDrawn = false; });
+  stage.addEventListener("scroll", () => {
+    const max = stage.scrollWidth - stage.clientWidth;
+    if (max > 0) workBar.style.width = `${((stage.scrollLeft / max) * 100).toFixed(1)}%`;
+  }, { passive: true });
 
   /* ---------------- Main loop ---------------- */
   const progress = (el) => {
@@ -273,37 +391,38 @@
 
   function updateStatement() {
     const p = progress(statement);
-    if (Math.abs(p - lastStatement) < 0.001) return;
-    lastStatement = p;
-    const textP = clamp(p / 0.62, 0, 1);
-    const lit = Math.floor(textP * words.length + 0.0001);
-    words.forEach((w, i) => w.classList.toggle("on", i < lit));
-    tags.forEach((t, i) => t.classList.toggle("on", p > 0.12 + i * 0.1));
-    const wp = clamp((p - 0.74) / 0.18, 0, 1);
-    wipe.style.clipPath = `circle(${(wp * 160).toFixed(2)}% at 50% 110%)`;
-    wipe.classList.toggle("done", wp > 0.85);
-
+    if (Math.abs(p - lastStatement) >= 0.001) {
+      lastStatement = p;
+      const lit = Math.floor(clamp(p / 0.66, 0, 1) * words.length + 0.0001);
+      words.forEach((w, i) => w.classList.toggle("on", i < lit));
+      shots.forEach((s) => s.el.classList.toggle("on", s.at > 0 && lit >= s.at));
+      const wp = clamp((p - 0.78) / 0.2, 0, 1);
+      wipe.style.clipPath = `circle(${(wp * 160).toFixed(2)}% at 50% 110%)`;
+      wipe.dataset.p = wp.toFixed(2);
+    }
     // Light glass nav while the paper section sits under it
     const r = statement.getBoundingClientRect();
-    nav.classList.toggle("on-light", r.top < 70 && r.bottom > 70 && wp < 0.6);
+    nav.classList.toggle("on-light", r.top < 70 && r.bottom > 70 && Number(wipe.dataset.p || 0) < 0.6);
   }
 
   function updateWork() {
     if (work.classList.contains("is-flat")) return;
-    // Ease between cards so each one "dwells" in the centre for a while
+    // Ease between cards so each one rests in the centre for a while
     const raw = progress(work) * (cards.length - 1);
     const base = Math.floor(raw);
     const f = clamp((raw - base - 0.3) / 0.4, 0, 1);
     const target = Math.min(base + f * f * (3 - 2 * f), cards.length - 1);
     if (Math.abs(target - workCur) < 0.0005 && workDrawn) return;
     workDrawn = true;
-    workCur = lerp(workCur, target, reducedMotion ? 1 : 0.12);
-    const spread = Math.min(stage.clientWidth * 0.42, 520);
+    workCur = lerp(workCur, target, 0.12);
+    const spread = cards[0].offsetWidth * 0.97; // neighbours peek in from the sides without covering the centre card
     cards.forEach((c, i) => {
       const off = i - workCur;
       const a = Math.abs(off);
-      c.style.transform = `translate(-50%, -50%) translate3d(${(off * spread).toFixed(1)}px, 0, ${(-a * 420).toFixed(1)}px) rotateY(${(-off * 24).toFixed(2)}deg)`;
-      c.style.opacity = clamp(1 - a * 0.42, 0, 1).toFixed(3);
+      c.style.transform = `translate(-50%, -50%) translate3d(${(off * spread).toFixed(1)}px, 0, ${(-a * 380).toFixed(1)}px) rotateY(${(-off * 20).toFixed(2)}deg)`;
+      // Cards stay opaque (so nothing shows through) and are dimmed instead
+      c.style.filter = a < 0.02 ? "none" : `brightness(${(1 - Math.min(a, 1) * 0.55).toFixed(3)})`;
+      c.style.opacity = clamp(2.2 - a, 0, 1).toFixed(3);
       c.style.zIndex = String(100 - Math.round(a * 10));
       c.style.pointerEvents = a < 0.5 ? "auto" : "none";
     });
@@ -315,12 +434,12 @@
     lx = lerp(lx, lightX, 0.16);
     ly = lerp(ly, lightY, 0.16);
     light.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
-    if (scrollY < innerHeight) {
+    if (scrollY < innerHeight && !reducedMotion) {
       curX = lerp(curX, mouseX, 0.08);
       curY = lerp(curY, mouseY, 0.08);
       // `translate` (not `transform`) so it stacks with the intro animation's scale
-      portrait.style.translate = `${(curX * 10).toFixed(2)}px ${(curY * 6).toFixed(2)}px`;
-      atmos.style.translate = `${(curX * -16).toFixed(2)}px ${(curY * -10).toFixed(2)}px`;
+      portrait.style.translate = `${(curX * 8).toFixed(2)}px ${(curY * 5).toFixed(2)}px`;
+      atmos.style.translate = `${(curX * -14).toFixed(2)}px ${(curY * -8).toFixed(2)}px`;
     }
   }
 
@@ -331,182 +450,4 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-
-  /* ---------------- 3D Robot (three.js) ---------------- */
-  function initRobot() {
-    const canvas = $("#robot");
-    const wrap = canvas.parentElement;
-    const THREE = window.THREE;
-    if (!THREE) { wrap.classList.add("no-webgl"); return; }
-
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    } catch (err) {
-      wrap.classList.add("no-webgl");
-      return;
-    }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.outputEncoding = THREE.sRGBEncoding;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(0, 0.7, 10);
-    camera.lookAt(0, 0.25, 0);
-
-    scene.add(new THREE.HemisphereLight(0xffe2d0, 0x1a0603, 0.6));
-    const key = new THREE.DirectionalLight(0xffffff, 0.85);
-    key.position.set(3, 5, 6);
-    scene.add(key);
-    const ember = new THREE.PointLight(0xff6b2c, 2.4, 22);
-    ember.position.set(-3.5, 1, 3);
-    scene.add(ember);
-    const rim = new THREE.PointLight(0xffa064, 1.6, 22);
-    rim.position.set(3.5, -1, -3);
-    scene.add(rim);
-
-    const shell = new THREE.MeshStandardMaterial({ color: 0xefe6de, metalness: 0.2, roughness: 0.32 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x150f0d, metalness: 0.65, roughness: 0.22 });
-    const glow = new THREE.MeshBasicMaterial({ color: 0xff8a45 });
-
-    const robot = new THREE.Group();
-    scene.add(robot);
-
-    // Head
-    const head = new THREE.Group();
-    head.position.y = 1.35;
-    robot.add(head);
-    const skull = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), shell);
-    skull.scale.set(1.18, 0.95, 1);
-    head.add(skull);
-    const visor = new THREE.Mesh(new THREE.SphereGeometry(0.82, 48, 32), dark);
-    visor.scale.set(1.08, 0.62, 0.52);
-    visor.position.set(0, -0.02, 0.6);
-    head.add(visor);
-    const eyes = [];
-    [-0.33, 0.33].forEach((x) => {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 16), glow);
-      eye.scale.set(1, 1.25, 0.5);
-      eye.position.set(x, 0.02, 1.0);
-      head.add(eye);
-      eyes.push(eye);
-    });
-    [-1, 1].forEach((s) => {
-      const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.22, 32), dark);
-      ear.rotation.z = Math.PI / 2;
-      ear.position.set(s * 1.15, 0, 0);
-      head.add(ear);
-      const earRing = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.025, 12, 32), glow);
-      earRing.rotation.y = Math.PI / 2;
-      earRing.position.set(s * 1.27, 0, 0);
-      head.add(earRing);
-    });
-    const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.45, 12), dark);
-    stalk.position.y = 1.12;
-    head.add(stalk);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 16), glow);
-    bulb.position.y = 1.38;
-    head.add(bulb);
-
-    // Neck + body
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 0.38, 24), dark);
-    neck.position.y = 0.3;
-    robot.add(neck);
-    const body = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), shell);
-    body.scale.set(0.95, 1.05, 0.8);
-    body.position.y = -0.85;
-    robot.add(body);
-    const core = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.05, 16, 40), glow);
-    core.position.set(0, -0.65, 0.8);
-    robot.add(core);
-
-    // Arms
-    const arms = [];
-    [-1, 1].forEach((s) => {
-      const arm = new THREE.Group();
-      arm.position.set(s * 1.0, -0.35, 0);
-      const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.15, 1.0, 20), shell);
-      upper.position.y = -0.5;
-      arm.add(upper);
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), dark);
-      hand.position.y = -1.08;
-      arm.add(hand);
-      arm.rotation.z = s * 0.28;
-      robot.add(arm);
-      arms.push(arm);
-    });
-
-    // Floating ring
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.035, 12, 80), glow);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.y = -2.25;
-    scene.add(ring);
-
-    // Resize
-    const resize = () => {
-      const w = wrap.clientWidth;
-      const h = wrap.clientHeight;
-      if (!w || !h) return;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    };
-    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(wrap);
-    else addEventListener("resize", resize);
-    resize();
-
-    // Pointer (anywhere on page)
-    let tx = 0, ty = 0;
-    addEventListener("pointermove", (e) => {
-      const r = canvas.getBoundingClientRect();
-      tx = clamp((e.clientX - (r.left + r.width / 2)) / (innerWidth / 2), -1, 1);
-      ty = clamp((e.clientY - (r.top + r.height * 0.35)) / (innerHeight / 2), -1, 1);
-    }, { passive: true });
-
-    // Visibility
-    let visible = false;
-    let running = false;
-    new IntersectionObserver((en) => {
-      visible = en[0].isIntersecting;
-      if (visible && !running) { running = true; requestAnimationFrame(tick); }
-    }).observe(wrap);
-
-    const clock = new THREE.Clock();
-    let nextBlink = 2.5;
-    function tick() {
-      if (!visible) { running = false; return; }
-      const t = clock.getElapsedTime();
-
-      // Idle look-around on touch devices
-      const lx = finePointer ? tx : Math.sin(t * 0.6) * 0.6;
-      const ly = finePointer ? ty : Math.sin(t * 0.9) * 0.2;
-
-      head.rotation.y = lerp(head.rotation.y, lx * 0.65, 0.08);
-      head.rotation.x = lerp(head.rotation.x, ly * 0.35, 0.08);
-      robot.rotation.y = lerp(robot.rotation.y, lx * 0.18, 0.05);
-
-      if (!reducedMotion) {
-        robot.position.y = Math.sin(t * 1.3) * 0.08;
-        arms[0].rotation.x = Math.sin(t * 1.3) * 0.12;
-        arms[1].rotation.x = -Math.sin(t * 1.3) * 0.12;
-        ring.scale.setScalar(1 + Math.sin(t * 2) * 0.04);
-        ring.rotation.z = t * 0.4;
-        bulb.scale.setScalar(1 + Math.sin(t * 4) * 0.15);
-      }
-
-      // Blink
-      if (t > nextBlink) {
-        const k = (t - nextBlink) / 0.14;
-        const s = k < 1 ? Math.abs(1 - 2 * k) : 1;
-        eyes.forEach((e) => (e.scale.y = 1.25 * Math.max(s, 0.08)));
-        if (k >= 1) nextBlink = t + 2.5 + Math.random() * 3;
-      }
-
-      renderer.render(scene, camera);
-      requestAnimationFrame(tick);
-    }
-  }
-
-  if (document.readyState === "complete") initRobot();
-  else addEventListener("load", initRobot);
 })();
