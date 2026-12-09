@@ -6,12 +6,24 @@
   <title>Prasanna B | Full Stack Engineer &amp; Applied AI</title>
   <meta name="description" content="Prasanna B - Computer Science undergraduate building full-stack applications and AI-powered systems. 3 published papers, 7 hackathons, SDE intern at Sustain World." />
   <meta name="theme-color" content="#080403" />
+  <link rel="icon" href="assets/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <script>document.documentElement.classList.add("js");</script>
+  <!-- Short loading screen (only shown when scripts run) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <p class="loader-name">Prasanna B</p>
+    <p class="loader-count"><span id="loader-count">0</span></p>
+    <div class="loader-bar"><span id="loader-bar"></span></div>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor-light" aria-hidden="true"></div>
 
@@ -26,15 +38,26 @@
     </nav>
     <a href="mailto:prasannabalaji0110@gmail.com" class="nav-cta">Email me</a>
     <button class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span><span></span>
+      <span></span><span></span><span></span>
     </button>
   </header>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#about">About</a>
-    <a href="#work">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#journey">Journey</a>
-    <a href="#contact">Contact</a>
+    <div class="mm-sheet">
+      <nav class="mm-links" aria-label="Mobile">
+        <a href="#about"><span class="mm-n">01</span>About<i aria-hidden="true">&rarr;</i></a>
+        <a href="#work"><span class="mm-n">02</span>Projects<i aria-hidden="true">&rarr;</i></a>
+        <a href="#skills"><span class="mm-n">03</span>Skills<i aria-hidden="true">&rarr;</i></a>
+        <a href="#journey"><span class="mm-n">04</span>Journey<i aria-hidden="true">&rarr;</i></a>
+        <a href="#contact"><span class="mm-n">05</span>Contact<i aria-hidden="true">&rarr;</i></a>
+      </nav>
+      <div class="mm-foot">
+        <a class="mm-cta" href="mailto:prasannabalaji0110@gmail.com">Email me</a>
+        <div class="mm-social">
+          <a href="https://github.com/prasanna-b007" target="_blank" rel="noopener">GitHub &nearr;</a>
+          <a href="https://www.linkedin.com/in/prasanna-b-a44414338/" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <main id="top">
@@ -53,34 +76,12 @@
       </h1>
 
       <div class="hero-side">
-        <p class="hero-status reveal-up" style="--d:1.2s"><span class="dot" aria-hidden="true"></span>SDE Intern at Sustain World, since Aug 2026</p>
+        <p class="hero-status reveal-up" style="--d:1.2s"><span class="dot" aria-hidden="true"></span>SDE Intern at Sustain World, Aug - Dec 2026</p>
         <p class="hero-role reveal-up" style="--d:1.35s">Full Stack Engineer <em>&amp;</em> Applied AI Builder</p>
         <p class="hero-intro reveal-up" style="--d:1.5s">
-          Computer Science undergraduate at Sri Shakthi Institute, Coimbatore.
-          I build full-stack applications and AI-powered tools for web, mobile and desktop.
+          Computer Science and Engineering undergraduate at Sri Shakthi Institute, Coimbatore.
+          I build full-stack web, mobile and desktop applications, with hands-on work in LLMs, RAG, voice AI and automation.
         </p>
-      </div>
-    </section>
-
-    <!-- ============ PINNED STATEMENT ============ -->
-    <section class="statement" id="statement" aria-label="Summary">
-      <div class="statement-sticky">
-        <h2 class="statement-text" id="statement-text">Since 2024 I've built a voice assistant for Windows, an AI sports talent assessment platform, and an air-pollution forecasting engine. Three of my projects became published papers.</h2>
-        <!-- Each item appears when its phrase lights up -->
-        <div class="statement-stack" aria-hidden="true">
-          <figure class="st-shot" data-after="assistant"><img src="assets/projects/sonix.jpg" alt="" /><figcaption>Sonix</figcaption></figure>
-          <figure class="st-shot" data-after="platform,"><img src="assets/projects/sports.jpg" alt="" /><figcaption>SAI Sports Talent Assessment</figcaption></figure>
-          <figure class="st-shot" data-after="engine."><img src="assets/projects/aree.jpg" alt="" /><figcaption>AREE</figcaption></figure>
-          <div class="st-shot st-papers" data-after="papers.">
-            <p>3 papers</p>
-            <ul>
-              <li><span>Placify AI</span><span>IJSREM, 2026</span></li>
-              <li><span>Prompt Craft AI</span><span>IJRPR, 2026</span></li>
-              <li><span>Internal Mark Entry System</span><span>IJRPR, 2025</span></li>
-            </ul>
-          </div>
-        </div>
-        <div class="statement-wipe" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -88,14 +89,14 @@
     <section class="about section" id="about">
       <div class="about-grid">
         <figure class="about-photo">
-          <img src="assets/about.jpg" alt="Prasanna B, smiling, in a white shirt" loading="lazy" />
+          <img src="assets/about.jpg" alt="Prasanna B in front of a rock face covered in ferns" loading="lazy" />
         </figure>
         <div class="about-copy">
           <h2 class="display">About me</h2>
           <p class="about-lead">I'm Prasanna, a B.E. Computer Science and Engineering student at Sri Shakthi Institute of Engineering and Technology, Coimbatore (2024 - 2028, CGPA 8.39).</p>
-          <p>Right now I'm a Software Development Engineer Intern at Sustain World, working on both the React frontend and the FastAPI backend of a sustainability platform.</p>
-          <p>I've also freelanced, building company websites for AZUO and Ardotec with Next.js, React and Tailwind CSS.</p>
-          <p>Outside class I go to hackathons: seven so far, including the Vivekananda Innovation Hackathon at DTU and the Avartan Ideathon at IIT Gandhinagar. I was named Top Performer in my college's Smart India Hackathon internal round.</p>
+          <p>From August to December 2026 I was a Software Development Engineer Intern at Sustain World, working on both the React frontend and the FastAPI backend of a sustainability platform.</p>
+          <p>I also freelance. For AZUO Technologies I built an offline-first mobile app with background sync, a voice assistant and multi-language support, the company website and two product landing pages, and a multi-tenant app for knitting mills. For Ardortec, a desktop-publishing and design agency, I built the company website.</p>
+          <p>Outside class I take part in hackathons and coding contests. I was named Top Performer in my college's Smart India Hackathon internal round, and competed at Tensor '26 (SRM Trichy), the Yuvaa AI Stack Challenge '26 (SRIT Coimbatore) and Ti-Forge (REC Chennai).</p>
           <p class="about-links">
             <a href="https://github.com/prasanna-b007" target="_blank" rel="noopener">GitHub &nearr;</a>
             <a href="https://www.linkedin.com/in/prasanna-b-a44414338/" target="_blank" rel="noopener">LinkedIn &nearr;</a>
@@ -110,6 +111,7 @@
         <div class="work-head">
           <h2 class="display">Projects</h2>
           <p class="work-note">10 projects. Scroll or swipe to move through them.</p>
+          <div class="work-filters" id="work-filters" role="tablist" aria-label="Filter projects"></div>
         </div>
         <div class="stage" id="stage">
           <!-- cards injected by script.js -->
@@ -138,23 +140,62 @@
 
     <!-- ============ JOURNEY ============ -->
     <section class="journey section" id="journey">
-      <div class="wrap">
-        <h2 class="display">Journey</h2>
-        <ol class="timeline" id="timeline"></ol>
-
-        <div class="extras" id="extras"></div>
+      <div class="chapters" id="chapters">
+        <div class="ch-pin">
+          <h2 class="display ch-title">Journey</h2>
+          <div class="ch-track" id="ch-track"></div>
+          <p class="ch-hint" aria-hidden="true">Scroll &darr; to move &rarr;</p>
+          <div class="ch-rail"><div class="ch-bar"><div class="ch-fill" id="ch-fill"></div><div class="ch-stops" id="ch-stops"></div></div></div>
+        </div>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <footer class="contact" id="contact">
-      <h2 class="contact-title">Say <em>hello.</em></h2>
-      <p class="contact-note">Email is the fastest way to reach me. I'm based in Coimbatore, India.</p>
-      <a class="contact-mail" href="mailto:prasannabalaji0110@gmail.com">prasannabalaji0110@gmail.com <span aria-hidden="true">&nearr;</span></a>
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/prasanna-b-a44414338/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/prasanna-b007" target="_blank" rel="noopener">GitHub</a>
-        <a href="tel:+919790353211">+91 97903 53211</a>
+      <div class="contact-main">
+        <div class="contact-copy">
+          <h2 class="contact-title">Say <em>hello.</em></h2>
+          <p class="contact-note">Email is the fastest way to reach me. I'm based in Coimbatore, India.</p>
+          <a class="contact-mail" href="mailto:prasannabalaji0110@gmail.com">prasannabalaji0110@gmail.com <span aria-hidden="true">&nearr;</span></a>
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/prasanna-b-a44414338/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/prasanna-b007" target="_blank" rel="noopener">GitHub</a>
+            <a href="tel:+919790353211">+91 97903 53211</a>
+          </div>
+        </div>
+        <!-- Write to me: sends through EmailJS, falls back to the visitor's mail app -->
+        <form class="msg spot" id="msg-form" novalidate>
+          <div class="msg-head">
+            <p class="msg-title">Write to me</p>
+            <p class="msg-sub">Goes straight to my inbox</p>
+          </div>
+          <fieldset class="msg-topics">
+            <legend>What's it about?</legend>
+            <label class="msg-opt"><input type="radio" name="topic" value="Internship" checked />
+              <span class="msg-opt-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4z"/><path d="M9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M4 13h16"/></svg><b>Internship</b><small>A role on your team</small></span>
+            </label>
+            <label class="msg-opt"><input type="radio" name="topic" value="Freelance project" />
+              <span class="msg-opt-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 6-3 12"/></svg><b>Freelance project</b><small>Build something for you</small></span>
+            </label>
+            <label class="msg-opt"><input type="radio" name="topic" value="Collaboration" />
+              <span class="msg-opt-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15 15.2a4.5 4.5 0 0 1 5.5 3.8"/></svg><b>Collaboration</b><small>Hackathon or side project</small></span>
+            </label>
+            <label class="msg-opt"><input type="radio" name="topic" value="Message" />
+              <span class="msg-opt-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H10l-4 4v-4H5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><b>Something else</b><small>Questions, ideas or hello</small></span>
+            </label>
+          </fieldset>
+          <div class="msg-row">
+            <label class="msg-field"><span>Your name</span><input name="name" type="text" autocomplete="name" maxlength="80" placeholder="What should I call you?" required /><em class="msg-err"></em></label>
+            <label class="msg-field"><span>Your email</span><input name="email" type="email" autocomplete="email" maxlength="120" placeholder="Where should I reply?" required /><em class="msg-err"></em></label>
+          </div>
+          <label class="msg-field"><span>Message</span><textarea name="message" rows="4" maxlength="2000" placeholder="Hi Prasanna, ..." required></textarea><em class="msg-err"></em></label>
+          <label class="msg-trap" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+          <div class="msg-foot">
+            <button type="submit" class="msg-send">Send message <span aria-hidden="true">&rarr;</span></button>
+            <button type="button" class="msg-copy" id="msg-copy">Copy my email</button>
+          </div>
+          <p class="msg-status" id="msg-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
       <div class="footer-bar">
         <p>&copy; 2026 Prasanna B</p>
