@@ -1,7 +1,9 @@
 /* Contact form endpoint (Vercel serverless function): POST /api/send
    The EmailJS keys live only in Vercel > Project > Settings > Environment Variables:
-     EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_PRIVATE_KEY
-   They never reach the browser. EmailJS must be set to "Hybrid" (Account > Security > API Settings). */
+     EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY  (required)
+     EMAILJS_PRIVATE_KEY                                          (optional, extra protection)
+   They never reach the browser. EmailJS must allow server-side requests:
+   Account > Security > API Settings > "Hybrid" (untick "Require Private Key" if you don't set one). */
 
 const TOPICS = ["Internship", "Freelance project", "Collaboration", "Message"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -37,7 +39,7 @@ module.exports = async (req, res) => {
   }
 
   const { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_PRIVATE_KEY } = process.env;
-  if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY || !EMAILJS_PRIVATE_KEY) {
+  if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
     return res.status(500).json({ error: "Email is not set up on the server yet." });
   }
 
@@ -63,7 +65,7 @@ module.exports = async (req, res) => {
         service_id: EMAILJS_SERVICE_ID,
         template_id: EMAILJS_TEMPLATE_ID,
         user_id: EMAILJS_PUBLIC_KEY,
-        accessToken: EMAILJS_PRIVATE_KEY,
+        ...(EMAILJS_PRIVATE_KEY ? { accessToken: EMAILJS_PRIVATE_KEY } : {}),
         template_params: {
           title: `${topic} - from ${name}`,
           name,
