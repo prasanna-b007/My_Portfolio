@@ -588,14 +588,11 @@
     const form = $("#msg-form");
     if (!form) return;
     const MAIL = "prasannabalaji0110@gmail.com";
-    // EmailJS (dashboard.emailjs.com). The public key is meant to live in front-end code;
-    // lock it to this site's domain under Account > Security. Leave it empty to use the mail-app fallback.
-    const EMAILJS = { service: "service_w1esv4v", template: "template_g6sed49", publicKey: "SnSbbZLc7pO9dHHbK" };
-    const direct = Boolean(EMAILJS.service && EMAILJS.template && EMAILJS.publicKey);
+    // Messages go to /api/send (api/send.js), which holds the EmailJS keys in Vercel's environment variables.
+    // If that isn't available (e.g. opening the files locally), the visitor's mail app opens instead.
     const status = $("#msg-status");
     const sendBtn = $(".msg-send", form);
     const sendLabel = sendBtn.innerHTML;
-    if (!direct) $(".msg-sub", form).textContent = "Opens in your email app, ready to send";
     const say = (text, ok = true) => { status.textContent = text; status.classList.toggle("bad", !ok); };
     const fields = { name: form.elements.name, email: form.elements.email, message: form.elements.message };
     const checks = {
@@ -630,33 +627,19 @@
       const name = fields.name.value.trim();
       const email = fields.email.value.trim();
       const message = fields.message.value.trim();
-      if (!direct) {
-        openMailApp(topic, name, email, message);
-        say(`Opening your email app... If nothing opens, write to ${MAIL}.`);
-        return;
-      }
       if (Date.now() - lastSent < 30000) { say("Message already sent. Give it a moment before sending another.", false); return; }
       sendBtn.disabled = true;
       sendBtn.textContent = "Sending...";
       say("");
       try {
-        const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        const res = await fetch("/api/send", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            service_id: EMAILJS.service,
-            template_id: EMAILJS.template,
-            user_id: EMAILJS.publicKey,
-            template_params: {
-              title: `${topic} - from ${name}`,
-              name,
-              email,
-              message,
-              time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
-            },
-          }),
+          body: JSON.stringify({ topic, name, email, message, website: form.elements.website.value }),
         });
-        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 429 || res.status === 400) { say(data.error, false); return; }
+        if (!res.ok) throw new Error(data.error || `error ${res.status}`);
         lastSent = Date.now();
         form.reset();
         say(`Thanks, ${name}! Your message is in my inbox. I'll reply to ${email}.`);
